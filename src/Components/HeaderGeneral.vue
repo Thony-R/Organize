@@ -14,7 +14,7 @@ watch(bool,()=>
             <h1>OPKC</h1>
             <nav>
                 <ul>
-                    <li @click="$emit('caca')"><img src="../assets/img/icons8-home.svg" alt="icone">Mes projets</li>
+                    <li @click="$emit('openProject')"><img src="../assets/img/icons8-home.svg" alt="icone">Mes projets</li>
                     <li><img src="../assets/img/reglage.svg" alt="">Paramètres</li>
                 </ul>
             </nav>

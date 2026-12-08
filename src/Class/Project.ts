@@ -3,19 +3,27 @@ import { Column } from "./Column.js";
 export class Project
 {
     static count = 0;
+    colIdCounter:number=0;
     id:number;
     nom:string;
     desc:string;
     date : Date;
     kanban : Column[] = [];
     //  =============================================================================
-    constructor(_Nom:string,_Desc:string)
+    constructor(_Nom:string,_Desc:string,_Id?:number,_Date?:Date,_Kanban?:Column[])
     {
-        this.id = Project.count++;
+        this.id = _Id ?? Project.count++;
         this.nom = _Nom;
         this.desc = _Desc;
-        this.date = new Date();
-        this.initColumn();
+        this.date = _Date?new Date(_Date):new Date();
+        if(!_Kanban)
+        {
+            this.initColumn();
+        }
+        else
+        {
+            this.kanban = _Kanban;
+        }
     }
     //  ==============================================================================
     get dateformatte():string
@@ -35,7 +43,7 @@ export class Project
     //  =============================================================================
     addColumn(_Name:string):void
     {
-        const col = new Column(_Name);
+        const col = new Column(_Name,this.colIdCounter++);
         this.kanban.push(col);
     }
 }

@@ -7,10 +7,14 @@ export class Column
     nom : string;
     tabTask : Task[] = [];
     //  =============================================================================
-    constructor(_Name:string,_Id?:number)
+    constructor(_Name:string,_Id?:number,_tabTask?:Task[])
     {
         this.id = _Id ?? Column.cont++;
         this.nom =  _Name;
+        if(_tabTask)
+        {
+            this.tabTask = _tabTask
+        }
     }
     //  =============================================================================
     maj(_Name?:string,_Task?:Task)
