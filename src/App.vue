@@ -1,21 +1,31 @@
 <script setup lang="ts">
-import { ref } from "vue";
-const count = ref(0);
-const name = ref("Thony");
-const url = ref("https://google.com/");
 
-function moreOne()
+import { ref } from "vue";
+import HeaderGeneral from "./Components/HeaderGeneral.vue";
+import HeaderProject from "./Components/HeaderProject.vue";
+import ProjectArticle from "./Components/ProjectArticle.vue";
+import { Project } from "./Class/Project.ts";
+
+const projects= ref<Project[]>([]);
+const activeProject = ref<Project|null>(null);
+function addProject(_Nom:string,_Desc:string)
 {
-  count.value++;
+  const newProject = new Project(_Nom,_Desc);
+  projects.value.push(newProject);
 }
 </script>
 
 <template>
-  <h1 @click="moreOne">{{ name + " : "+ count}}</h1>
-  <p>
-    Visit <a :href="url" target="_blank" rel="noopener">vuejs.org</a> to read the
-    documentation
-  </p>
+  <HeaderGeneral @caca="activeProject = null"/>
+  <main>
+    <section v-if="!activeProject">
+      <HeaderProject @envoi="addProject"/>
+      <ProjectArticle @open="(a:Project)=>activeProject=a" v-for="project in projects" :key="project.id" :project="project"/>
+    </section>
+    <section v-else >
+      <h1>{{ activeProject?.nom }}</h1>
+    </section>
+  </main>
 </template>
 
  

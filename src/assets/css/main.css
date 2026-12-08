@@ -60,6 +60,7 @@ html
 
                 li 
                 {
+                    cursor: pointer;
                     display: flex;
                     justify-content: center;
                     align-items: center;
@@ -191,6 +192,7 @@ html
                     }
                     button
                     {
+                        cursor: pointer;
                         background-color: var(--text-main-color);
                         color: var(--bg-main-color);
                         padding: 10px;
@@ -246,8 +248,9 @@ html
                         line-clamp: 2;
                         -webkit-box-orient: vertical;
                     }
-                    a
+                    button
                     {
+                        cursor: pointer;
                         text-decoration: none;
                         align-self: center;
                         display: flex;

@@ -15,6 +15,7 @@ export default defineConfig({
     vue(),
     vueDevTools(),
   ],
+  base: '/Organize/',
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),

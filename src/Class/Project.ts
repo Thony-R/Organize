@@ -14,8 +14,13 @@ export class Project
         this.id = Project.count++;
         this.nom = _Nom;
         this.desc = _Desc;
-        this.date = new Date;
+        this.date = new Date();
         this.initColumn();
+    }
+    //  ==============================================================================
+    get dateformatte():string
+    {
+        return this.date.toLocaleDateString();
     }
     //  ==============================================================================
     initColumn():void 

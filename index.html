@@ -11,66 +11,19 @@
 </head>
 
 <body>
-    <div class="body">
-        <header class="headerG">
-            <h1>OPKC</h1>
-            <nav>
-                <ul>
-                    <li><img src="./src/assets/img/icons8-home.svg" alt="icone">Mes projets</li>
-                    <li><img src="./src/assets/img/reglage.svg" alt="">Paramètres</li>
-                </ul>
-            </nav>
-            <label class="switch" for="checkTheme">
-                <input type="checkbox" id="checkTheme">
-                <span class="slider"></span>
-            </label>
-        </header>
-        <main>
-            <section id="app">
-                <header class="headProjet">
-                    <div>
-                        <h2>Mes Projets</h2>
-                        <p>Accédez à vos projets et gérez-les facilemeent</p>
-                    </div>
-                    <div class="headProjet__Inter">
-                        <input type="search" placeholder="Rechercher un projet…">
-                        <button id="newproject" @click="vueModal">➕ Nouveau projet</button>
-                    </div>
-                </header>
-                <article class="projet">
-                    <img src="./src/assets/img/fold.svg" alt="icone du projet">
-                    <div class="projet__Info">
-                        <h2>Projet Web</h2>
-                        <p class="projet__Info__desc">Lorem ipsum dolor sit amet consectetur adipisicing elit. Sed labore
-                            aliquid exercitationem nobis nihil, hic ex fugiat atque voluptates iure, saepe natus fuga iste
-                            possimus velit consequatur, inventore consectetur enim.</p>
-                        <p>Date de création <time datetime="2026-12-03">03/12/2026</time></p>
-                        <a href="#">Ouvir le projet <span>→</span></a>
-                    </div>
-                </article>
-    
-                <dialog ref="nProject">
-                    <div>
-                        <span>Nouveau Projet</span>
-                        <form action="">
-                            <label for=""><input type="text" id="projetNom" placeholder="Nom du projet"></label>
-                            <label for=""><textarea name="" id="projetDesc"
-                                    placeholder="Votre description..."></textarea></label>
-                            <button id="createP">Crée le projet</button>
-                        </form>
-                </dialog>
-                </div>
-                <dialog id="nTache">
-                    <div><span>New Task</span></div>
-                    <form action="" class="newtache">
-                        <label for=""><input type="text" id="nom" placeholder="Nom de la tache"></label>
-                        <label for=""><textarea name="" id="desc" placeholder="description..." rows="4"></textarea></label>
-                        <button id="enregistrer">Enregistrer</button>
-                    </form>
-                </dialog>
-            </section>
-        </main>
-    </div>
-</body>
+    <div class="body" id="app">
 
+    </div>
+</body>      
 </html>
+     
+     
+     
+        <!-- <dialog id="nTache">
+            <div><span>New Task</span></div>
+            <form action="" class="newtache">
+                <label for=""><input type="text" id="nom" placeholder="Nom de la tache"></label>
+                <label for=""><textarea name="" id="desc" placeholder="description..." rows="4"></textarea></label>
+                <button id="enregistrer">Enregistrer</button>
+            </form>
+        </dialog> -->
