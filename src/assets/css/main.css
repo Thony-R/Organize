@@ -4,23 +4,26 @@
     font-family: sans-serif;
 }
 
-:root 
-{
+:root {
     color-scheme: light dark;
-    --bg-color1:#151D3A;
-    --bg-color:#1E294D;
-    --txt-color1:#fff;
+
+    --bg-color1: #151D3A;
+    --bg-color: #1E294D;
+    --txt-color1: #fff;
+}
+
+body {
+    width: 100vw;
+
     --bg-main-color: light-dark(#fff, #1E294D);
     --text-main-color: light-dark(#1E294D, #fff);
 }
 
-body.dark 
-{
+body.dark {
     color-scheme: dark;
 }
 
-body.light 
-{
+body.light {
     color-scheme: light;
 }
 
