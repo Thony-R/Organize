@@ -2,8 +2,10 @@
 
 import { onMounted, ref, watch } from "vue";
 import HeaderGeneral from "./Components/HeaderGeneral.vue";
-import HeaderProject from "./Components/HeaderProject.vue";
+import HeaderAllProject from "./Components/HeaderAllProject.vue";
 import ProjectArticle from "./Components/ProjectArticle.vue";
+import HeaderProject from "./Components/HeaderProject.vue";
+import ColumnProject from "./Components/ColumnProject.vue";
 import { Project } from "./Class/Project.ts";
 import { Column } from "./Class/Column.ts";
 import { Task } from "./Class/Task.ts";
@@ -30,19 +32,32 @@ function addProject(_Nom: string, _Desc: string) {
   const newProject = new Project(_Nom, _Desc);
   projects.value.push(newProject);
 }
+function supProject(_Index:number)
+{
+  projects.value.splice(_Index,1);
+}
 </script>
 
 <template>
   <HeaderGeneral @openProject="activeProject = null" />
   <main>
     <section v-if="!activeProject">
-      <HeaderProject @envoi="addProject" />
+      <HeaderAllProject @envoi="addProject"/>
       <!-- <pre>{{ projects }}</pre> -->
-      <ProjectArticle @open="(a: Project) => activeProject = a" v-for="project in projects" :key="project.id"
-        :project="project" />
+      <ProjectArticle @open="(a: Project) => activeProject = a" v-for="(project,index) in projects" :key="project.id":project="project" @dblclick="supProject(index)"/>
     </section>
-    <section v-else>
-      <h1>{{ activeProject?.nom }}</h1>
+    <section v-else class="pageProject">
+      <HeaderProject :projet="activeProject"/>
+      <ColumnProject :projet="activeProject"/>
     </section>
   </main>
 </template>
+<style >
+@import url(./assets/css/main.css);
+.pageProject
+{
+    height: calc(100% - 80px);
+    display:flex;
+  }
+
+</style>

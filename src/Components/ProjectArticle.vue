@@ -1,5 +1,4 @@
 <script setup lang="ts">
-
 import { Project } from '@/Class/Project.ts';
 defineProps<{project:Project}>();
 

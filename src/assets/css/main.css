@@ -174,15 +174,15 @@ html
                 align-items: center;
                 border-bottom: 2px solid var(--text-main-color);
 
+                h2
+                {
+                    margin: 0;
+                }
                 .headProjet__Inter
                 {
                     display: flex;
                     
                     gap: 10px;
-                    h2
-                    {
-                        margin: 0;
-                    }
                     input[type="search"]
                     {
                         border: 5px solid #E2E7FD;

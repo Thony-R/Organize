@@ -1,26 +1,45 @@
 <script setup lang="ts">
-import { ref } from 'vue';
-import DialogNewProject from './DialogNewProject.vue';
+import { Project } from '@/Class/Project.ts';
+defineProps<{projet:Project}>();
 
-const opened = ref(false);
-const emit = defineEmits<{envoi:[string,string]}>()
-
-function recupEvent(_Nom:string,_Desc:string)
-{
-    opened.value = false;
-    emit('envoi',_Nom,_Desc);
-}
 </script>
+
 <template>
-    <header class="headProjet">
+    <header>
+        <img src="../assets/img/fold.svg" alt="icone dossier">
         <div>
-            <h2>Mes Projets</h2>
-            <p>Accédez à vos projets et gérez-les facilemeent</p>
+            <h2>{{ projet.nom }}</h2>
+            <p>{{ projet.desc }}</p>
         </div>
-        <div class="headProjet__Inter">
-            <input type="search" placeholder="Rechercher un projet…">
-            <button id="newproject" @click="opened=true">➕ Nouveau projet</button>
-        </div>
+
     </header>
-    <DialogNewProject ref="modal" :opened @envoi="recupEvent"/>
 </template>
+
+<style scoped>
+header
+{
+    width: 100%;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    gap:1rem;
+    border-bottom: 2px solid;
+    padding-bottom: 10px;
+    img
+    {
+        height: 74px;
+        background-color: #1E294D;
+        border-radius: 15px;
+    }
+    div
+    {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        h2,p
+        {
+            margin: 0;
+        };
+    }
+}
+</style>
