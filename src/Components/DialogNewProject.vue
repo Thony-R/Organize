@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { status } from "@/Class/Task";
 import { ref, watch } from "vue";
 
 const nProject = ref<HTMLDialogElement>();
