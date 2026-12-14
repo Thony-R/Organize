@@ -34,9 +34,10 @@ function addProject(_Nom: string, _Desc: string) {
   const newProject = new Project(_Nom, _Desc);
   projects.value.push(newProject);
 }
-function supProject(_Index:number)
+function supProject(_Project:Project)
 {
-  projects.value.splice(_Index,1);
+  const indexProject = projects.value.findIndex(p=>p.id === _Project.id)
+  projects.value.splice(indexProject,1);
 }
 </script>
 
@@ -49,7 +50,7 @@ function supProject(_Index:number)
     <section v-if="!activeProject">
       <HeaderAllProject @envoi="addProject"/>
       <!-- <pre>{{ projects }}</pre> -->
-      <ProjectArticle @open="(a: Project) => activeProject = a" v-for="(project,index) in projects" :key="project.id":project="project" @dblclick="supProject(index)"/>
+      <ProjectArticle @open="(a: Project) => activeProject = a" v-for="project in projects" :key="project.id":project="project" @rmP="supProject($event)"/>
     </section>
     <section v-else class="pageProject">
       <HeaderProject :projet="activeProject"/>
